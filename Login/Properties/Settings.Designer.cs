@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace BTL.Properties
+namespace Login.Properties
 {
 
 
