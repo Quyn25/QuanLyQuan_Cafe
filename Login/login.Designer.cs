@@ -256,6 +256,7 @@
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Show;
             this.Text = "Login";
             this.TopMost = true;
+            this.Load += new System.EventHandler(this.login_Load);
             this.Leave += new System.EventHandler(this.Form1_Leave);
             this.tableLayoutPanel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();

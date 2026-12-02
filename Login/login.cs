@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -16,7 +17,24 @@ namespace Login
         {
             InitializeComponent();
         }
-
+        SqlConnection cnn;
+        SqlCommand cmd;
+        SqlDataReader dr;
+        SqlDataAdapter da;
+        DataTable dt;
+        string chuoikn = @"Data Source=.;Initial Catalog=QL_QuanCafe;User ID=sa";
+        void ketnoi()
+        {
+            cnn = new SqlConnection(chuoikn);
+            if (cnn.State == ConnectionState.Closed)
+                cnn.Open();
+        }
+        void ngatketnoi()
+        {
+            cnn = new SqlConnection(chuoikn);
+            if (cnn.State == ConnectionState.Closed)
+                cnn.Close();
+        }
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
 
@@ -76,6 +94,11 @@ namespace Login
         private void txt_mk_IconRightClick(object sender, EventArgs e)
         {
             txt_mk.UseSystemPasswordChar = !txt_mk.UseSystemPasswordChar;
+        }
+
+        private void login_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
