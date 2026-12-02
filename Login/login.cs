@@ -76,7 +76,7 @@ namespace Login
                                 MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Hide();
                 // Khởi tạo và hiển thị Form màn hình làm việc mới (thay Form2 bằng tên Form của bạn, ví dụ: FrmMain)
-                Form2 fMain = new Form2();
+                DanhMucQuanLy fMain = new DanhMucQuanLy();
                 fMain.ShowDialog();
 
                 // Đóng hoàn toàn Form đăng nhập sau khi thoát màn hình chính
