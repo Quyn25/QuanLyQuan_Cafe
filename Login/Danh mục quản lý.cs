@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Login;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -41,6 +42,11 @@ namespace QuanLyQuanCafe
             InitializeComponent();
             this.Load += DanhMucQuanLy_Load;
             cbDanhMuc.SelectedIndexChanged += cbDanhMuc_SelectedIndexChanged;
+            btnThemMon.Click += btnThemMon_Click;
+            btnThanhToan.Click += btnThanhToan_Click;
+            btnChuyenBan.Click += btnChuyenBan_Click;
+            btnGopBan.Click += btnGopBan_Click;
+            nmGiamGia.ValueChanged += nmGiamGia_ValueChanged;
         }
 
         private void DanhMucQuanLy_Load(object sender, EventArgs e)
@@ -373,6 +379,40 @@ namespace QuanLyQuanCafe
 
         private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblTongTien_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void frm_ThucDon_Click(object sender, EventArgs e)
+        {
+            frm_ThucDon nv = new frm_ThucDon();
+            nv.ShowDialog();
+        }
+
+        private void frm_Ban_Click(object sender, EventArgs e)
+        {
+            frm_Ban ban=new frm_Ban();
+            ban.ShowDialog();
+        }
+
+        private void frm_NhanVien_Click(object sender, EventArgs e)
+        {
+            frm_NhanVien nv = new frm_NhanVien();   
+            nv.ShowDialog();
+        }
+
+        private void frm_ThongKe_Click(object sender, EventArgs e)
+        {
+            frm_ThongKe tke = new frm_ThongKe();
+            tke.ShowDialog();
         }
     }
 }
