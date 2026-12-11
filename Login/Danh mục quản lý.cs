@@ -11,7 +11,7 @@ namespace QuanLyQuanCafe
 {
     public partial class DanhMucQuanLy : Form
     {
-        private string connStr = @"Data Source=.;Initial Catalog=QL_QuanCafe;User ID=sa;Password=lehoaiphuong_18;TrustServerCertificate=True;";
+        private string connStr = @"Data Source=DESKTOP-CCJ96GN\SQLEXPRESS;Initial Catalog=QL_QuanCafe;Integrated Security=False;User ID=sa;Password=sa;TrustServerCertificate=True;";
 
         private class BanInfo
         {
@@ -36,6 +36,7 @@ namespace QuanLyQuanCafe
 
         private List<BanInfo> dsBan = new List<BanInfo>();
         private BanInfo banDangChon;
+
 
         public DanhMucQuanLy()
         {
@@ -413,6 +414,11 @@ namespace QuanLyQuanCafe
         {
             frm_ThongKe tke = new frm_ThongKe();
             tke.ShowDialog();
+        }
+
+        private void cbDanhMuc_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -254,6 +254,7 @@
             this.IsMdiContainer = true;
             this.Name = "login";
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Show;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Login";
             this.TopMost = true;
             this.Load += new System.EventHandler(this.login_Load);

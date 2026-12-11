@@ -139,20 +139,20 @@
             // đăngXuấtToolStripMenuItem
             // 
             this.đăngXuấtToolStripMenuItem.Name = "đăngXuấtToolStripMenuItem";
-            this.đăngXuấtToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.đăngXuấtToolStripMenuItem.Size = new System.Drawing.Size(181, 26);
             this.đăngXuấtToolStripMenuItem.Text = "Đăng xuất";
             this.đăngXuấtToolStripMenuItem.Click += new System.EventHandler(this.đăngXuấtToolStripMenuItem_Click);
             // 
             // đổiMậtKhẩuToolStripMenuItem
             // 
             this.đổiMậtKhẩuToolStripMenuItem.Name = "đổiMậtKhẩuToolStripMenuItem";
-            this.đổiMậtKhẩuToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.đổiMậtKhẩuToolStripMenuItem.Size = new System.Drawing.Size(181, 26);
             this.đổiMậtKhẩuToolStripMenuItem.Text = "Đổi mật khẩu";
             // 
             // thoátToolStripMenuItem
             // 
             this.thoátToolStripMenuItem.Name = "thoátToolStripMenuItem";
-            this.thoátToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.thoátToolStripMenuItem.Size = new System.Drawing.Size(181, 26);
             this.thoátToolStripMenuItem.Text = "Thoát";
             // 
             // trợGiúpToolStripMenuItem
@@ -218,6 +218,7 @@
             this.cbDanhMuc.Name = "cbDanhMuc";
             this.cbDanhMuc.Size = new System.Drawing.Size(104, 28);
             this.cbDanhMuc.TabIndex = 4;
+            this.cbDanhMuc.SelectedIndexChanged += new System.EventHandler(this.cbDanhMuc_SelectedIndexChanged_1);
             // 
             // label1
             // 
@@ -320,7 +321,7 @@
             this.btnThanhToan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(69)))), ((int)(((byte)(38)))));
             this.btnThanhToan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnThanhToan.ForeColor = System.Drawing.Color.White;
-            this.btnThanhToan.Location = new System.Drawing.Point(659, 470);
+            this.btnThanhToan.Location = new System.Drawing.Point(657, 474);
             this.btnThanhToan.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnThanhToan.Name = "btnThanhToan";
             this.btnThanhToan.Size = new System.Drawing.Size(104, 59);
@@ -361,12 +362,12 @@
             this.btnChuyenBan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(69)))), ((int)(((byte)(38)))));
             this.btnChuyenBan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnChuyenBan.ForeColor = System.Drawing.Color.White;
-            this.btnChuyenBan.Location = new System.Drawing.Point(521, 552);
+            this.btnChuyenBan.Location = new System.Drawing.Point(657, 576);
             this.btnChuyenBan.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnChuyenBan.Name = "btnChuyenBan";
-            this.btnChuyenBan.Size = new System.Drawing.Size(106, 53);
+            this.btnChuyenBan.Size = new System.Drawing.Size(103, 40);
             this.btnChuyenBan.TabIndex = 14;
-            this.btnChuyenBan.Text = "Chuyển bàn";
+            this.btnChuyenBan.Text = "Thoát";
             this.btnChuyenBan.UseVisualStyleBackColor = false;
             // 
             // btnGopBan
@@ -374,7 +375,7 @@
             this.btnGopBan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(111)))), ((int)(((byte)(69)))), ((int)(((byte)(38)))));
             this.btnGopBan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnGopBan.ForeColor = System.Drawing.Color.White;
-            this.btnGopBan.Location = new System.Drawing.Point(659, 552);
+            this.btnGopBan.Location = new System.Drawing.Point(521, 563);
             this.btnGopBan.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnGopBan.Name = "btnGopBan";
             this.btnGopBan.Size = new System.Drawing.Size(104, 53);
@@ -426,6 +427,7 @@
             this.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "DanhMucQuanLy";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Danh mục quản lý";
             this.Load += new System.EventHandler(this.DanhMucQuanLy_Load);
             this.menuStrip2.ResumeLayout(false);

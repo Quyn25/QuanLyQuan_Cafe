@@ -23,7 +23,7 @@ namespace Login
         SqlDataReader dr;
         SqlDataAdapter da;
         DataTable dt;
-        string chuoikn = @"Data Source=.;Initial Catalog=QL_QuanCafe;User ID=sa";
+        string chuoikn = @"Data Source=DESKTOP-CCJ96GN\SQLEXPRESS;Initial Catalog=QL_QuanCafe;User ID=sa;Trust Server Certificate=True";
         void ketnoi()
         {
             cnn = new SqlConnection(chuoikn);
