@@ -98,7 +98,8 @@
             // 
             this.frm_ThucDon.Image = ((System.Drawing.Image)(resources.GetObject("frm_ThucDon.Image")));
             this.frm_ThucDon.Name = "frm_ThucDon";
-            this.frm_ThucDon.Size = new System.Drawing.Size(248, 26);
+            this.frm_ThucDon.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.M)));
+            this.frm_ThucDon.Size = new System.Drawing.Size(295, 26);
             this.frm_ThucDon.Text = "Quản lý thực đơn ";
             this.frm_ThucDon.Click += new System.EventHandler(this.frm_ThucDon_Click);
             // 
@@ -106,7 +107,8 @@
             // 
             this.frm_Ban.Image = ((System.Drawing.Image)(resources.GetObject("frm_Ban.Image")));
             this.frm_Ban.Name = "frm_Ban";
-            this.frm_Ban.Size = new System.Drawing.Size(248, 26);
+            this.frm_Ban.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.C)));
+            this.frm_Ban.Size = new System.Drawing.Size(295, 26);
             this.frm_Ban.Text = "Quản lý bàn và khu vực ";
             this.frm_Ban.Click += new System.EventHandler(this.frm_Ban_Click);
             // 
@@ -114,7 +116,7 @@
             // 
             this.frm_NhanVien.Image = ((System.Drawing.Image)(resources.GetObject("frm_NhanVien.Image")));
             this.frm_NhanVien.Name = "frm_NhanVien";
-            this.frm_NhanVien.Size = new System.Drawing.Size(248, 26);
+            this.frm_NhanVien.Size = new System.Drawing.Size(295, 26);
             this.frm_NhanVien.Text = "Quản lý nhân viên ";
             this.frm_NhanVien.Click += new System.EventHandler(this.frm_NhanVien_Click);
             // 
@@ -122,7 +124,8 @@
             // 
             this.frm_ThongKe.Image = ((System.Drawing.Image)(resources.GetObject("frm_ThongKe.Image")));
             this.frm_ThongKe.Name = "frm_ThongKe";
-            this.frm_ThongKe.Size = new System.Drawing.Size(248, 26);
+            this.frm_ThongKe.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.X)));
+            this.frm_ThongKe.Size = new System.Drawing.Size(295, 26);
             this.frm_ThongKe.Text = "Thống kê";
             this.frm_ThongKe.Click += new System.EventHandler(this.frm_ThongKe_Click);
             // 

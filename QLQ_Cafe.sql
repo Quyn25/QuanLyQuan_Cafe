@@ -29,7 +29,8 @@ CREATE TABLE LoaiMon (
 );
 
 CREATE TABLE Mon (
-    MaMon INT IDENTITY(1,1) PRIMARY KEY,
+    MaMon INT IDENTITY(1,1) PRIMARY KEY, --nhạp nhưu v thì set mã chỉ đọc 
+
     TenMon NVARCHAR(100) NOT NULL,
     MaLoai INT FOREIGN KEY REFERENCES LoaiMon(MaLoai) ON DELETE CASCADE,
     GiaBan DECIMAL(18,0) NOT NULL,     -- Giá bán cho khách
@@ -82,3 +83,8 @@ CREATE TABLE ChiTietHoaDon (
 );
 DROP TABLE IF EXISTS TaiKhoan;
 
+select * from Mon
+UPDATE Mon
+SET DVT = N'Đĩa'
+WHERE TenMon LIKE N'Bánh%';
+GO
