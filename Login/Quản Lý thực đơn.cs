@@ -20,7 +20,7 @@ namespace Login
         SqlDataAdapter da;
         DataTable dt;
 
-        string chuoikn = @"Data Source=DESKTOP-CCJ96GN\SQLEXPRESS;Initial Catalog=QL_QuanCafe;User ID=sa;Password=sa;";
+        string chuoikn = @"Data Source=.;Initial Catalog=QL_QuanCafe;User ID=sa;Password=lehoaiphuong_18;";
 
         void ketnoi()
         {
