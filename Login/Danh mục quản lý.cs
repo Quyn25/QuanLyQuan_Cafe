@@ -11,7 +11,7 @@ namespace QuanLyQuanCafe
 {
     public partial class DanhMucQuanLy : Form
     {
-        private string connStr = @"Data Source=.;Initial Catalog=QL_QuanCafe;Integrated Security=False;User ID=sa;Password=lehoaiphuong_18;TrustServerCertificate=True;";
+        private string connStr = @"Data Source=DESKTOP-CCJ96GN\SQLEXPRESS;Initial Catalog=QL_QuanCafe;User ID=sa;Password=sa;";
 
         private class BanInfo
         {

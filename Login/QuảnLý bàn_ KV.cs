@@ -11,7 +11,7 @@ namespace Login
 {
     public partial class frm_Ban : Form
     {
-        private readonly string _chuoikn = @"Data Source=.;Initial Catalog=QL_QuanCafe;User ID=sa;Password=lehoaiphuong_18;";
+        private readonly string _chuoikn = @"Data Source=DESKTOP-CCJ96GN\SQLEXPRESS;Initial Catalog=QL_QuanCafe;User ID=sa;Password=sa;";
 
         private class BanModel
         {

@@ -587,7 +587,7 @@
             this.Controls.Add(this.pnl_ThongTin);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.ForeColor = System.Drawing.Color.Black;
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
             this.Name = "frm_ThucDon";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

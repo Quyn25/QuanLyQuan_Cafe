@@ -121,7 +121,7 @@
   <data name="txt_SLton.IconLeft" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vgAADr4B6kKxwAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAACQMSURBVHhe7d0L
+        vQAADr0BR/uQrQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAACQMSURBVHhe7d0L
         8DZXXR/wHyQkAVEucpF7BYFUIQURGMQCAirXInLHSju0oICCVu4UqwwKBIvSEQcqCkYoFEVHEeSqQARD
         QAGrKAMGtF5AMSQk4ZIQ2jnjIsnPk+S9/M/Zs2c/n5nvDAMk79k9++x+32f3ORsBAAAAAAAAAAAAAAAA
         AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwKE5LiKuHRE3j4jbR8Tdl9wrIh4k
@@ -281,7 +281,7 @@
   <data name="txt_giaNhap.IconLeft" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vwAADr8BOAVTJAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAFJiSURBVHhe7d0J
+        vgAADr4B6kKxwAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAFJiSURBVHhe7d0J
         +H9TuTbwu5PIlHlO5pQpSQqhSXMaVBpEGqSRSqFoJkmdSEmUIqdBoyEphQZJClEqZChE5jnqfd/rPmf9
         zvvz9PyHZ6+191577/tzXfd1va/zb+392/N377WeBYiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiI
         iIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIjMciAB4B4KkAdgbwdgAHADgKwLcB/BTA
@@ -1081,7 +1081,7 @@
   <data name="txt_Search.IconLeft" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAk
-        twAAJLcBQpj+pQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAADbbSURBVHhe7d0J
+        tgAAJLYBkN8cQQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAADbbSURBVHhe7d0J
         1GVVeeD9P/OkkcEWCIhtFIjEll5xRRBUBhWHkCjQDsRgi6tFJcYhTqRVnGKMmqiobQLafJ8aXKujthhE
         bYJoOiDLpvnsT1QQCGoEURkSVEAUSK+n6lBFPXtX1Xvve4d9zvnftX4vVc9bVO3xufu955y9+dd//Vck
         /SvAdsBewCOAI4FnAicDbwBOA84CPg9cAFwEXAJ8HbgC+A5wHXAj8BPgDuDu7r/x+4jH9+PPxZ+P/y/+
