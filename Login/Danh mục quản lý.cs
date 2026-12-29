@@ -11,7 +11,28 @@ namespace QuanLyQuanCafe
 {
     public partial class DanhMucQuanLy : Form
     {
+        SqlConnection cnn;
+        SqlCommand cmd;
+        SqlDataReader dr;
+        SqlDataAdapter da;
+        DataTable dt;
         private string connStr = @"Data Source=DESKTOP-CCJ96GN\SQLEXPRESS;Initial Catalog=QL_QuanCafe;User ID=sa;Password=sa;";
+
+        // Chuoi ket noi CSDL
+        string chuoikn = @"Data Source=.;Initial Catalog=QL_QuanCafe;Integrated Security=False;User ID=sa;Password=lehoaiphuong_18;TrustServerCertificate=True;";
+
+        void ketnoi()
+        {
+            cnn = new SqlConnection(chuoikn);
+            if (cnn.State == ConnectionState.Closed)
+                cnn.Open();
+        }
+
+        void ngatkn()
+        {
+            if (cnn != null && cnn.State == ConnectionState.Open)
+                cnn.Close();
+        }
 
         private class BanInfo
         {
@@ -36,7 +57,6 @@ namespace QuanLyQuanCafe
 
         private List<BanInfo> dsBan = new List<BanInfo>();
         private BanInfo banDangChon;
-
 
         public DanhMucQuanLy()
         {
@@ -67,37 +87,55 @@ namespace QuanLyQuanCafe
             }
         }
 
+        void capNhatTrangThaiBanSQL(string maBan, bool coKhach)
+        {
+            try
+            {
+                ketnoi();
+                string trangThai = coKhach ? "Có khách" : "Trống";
+                string sql = "update Ban set TrangThai = N'" + trangThai + "' where MaBan = '" + maBan + "'";
+                cmd = new SqlCommand(sql, cnn);
+                cmd.ExecuteNonQuery();
+                ngatkn();
+            }
+            catch (Exception ex)
+            {
+                ngatkn();
+                MessageBox.Show("Lỗi cập nhật trạng thái bàn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private void LoadBanTuSQL()
         {
             dsBan.Clear();
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connStr))
-                {
-                    conn.Open();
-                    string sql = "SELECT MaBan, TenBan, TrangThai FROM Ban ORDER BY MaBan";
-                    using (SqlCommand cmd = new SqlCommand(sql, conn))
-                    using (SqlDataReader rd = cmd.ExecuteReader())
-                    {
-                        while (rd.Read())
-                        {
-                            string trangThai = rd["TrangThai"]?.ToString()?.Trim() ?? "";
-                            bool coKhach = trangThai.Equals("Có khách", StringComparison.OrdinalIgnoreCase)
-                                        || trangThai.Equals("Có người", StringComparison.OrdinalIgnoreCase);
+                ketnoi();
+                string sql = "select MaBan, TenBan, TrangThai from Ban order by MaBan";
+                cmd = new SqlCommand(sql, cnn);
+                dr = cmd.ExecuteReader();
 
-                            dsBan.Add(new BanInfo
-                            {
-                                MaBan = rd["MaBan"].ToString(),
-                                TenBan = rd["TenBan"].ToString(),
-                                CoNguoi = coKhach
-                            });
-                        }
-                    }
+                while (dr.Read())
+                {
+                    string trangThai = dr["TrangThai"]?.ToString()?.Trim() ?? "";
+                    bool coKhach = trangThai.Equals("Có khách", StringComparison.OrdinalIgnoreCase)
+                                || trangThai.Equals("Có người", StringComparison.OrdinalIgnoreCase);
+
+                    dsBan.Add(new BanInfo
+                    {
+                        MaBan = dr["MaBan"].ToString(),
+                        TenBan = dr["TenBan"].ToString(),
+                        CoNguoi = coKhach
+                    });
                 }
+
+                dr.Close();
+                ngatkn();
             }
             catch (Exception ex)
             {
+                ngatkn();
                 MessageBox.Show("Lỗi tải danh sách bàn từ SQL: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -106,29 +144,33 @@ namespace QuanLyQuanCafe
         {
             try
             {
-                using (SqlConnection conn = new SqlConnection(connStr))
+                ketnoi();
+                string sql = "select MaLoai, TenLoai from LoaiMon order by MaLoai";
+                da = new SqlDataAdapter(sql, cnn);
+                dt = new DataTable();
+                da.Fill(dt);
+                ngatkn();
+
+                cbDanhMuc.SelectedIndexChanged -= cbDanhMuc_SelectedIndexChanged;
+                cbDanhMuc.DataSource = null;
+                cbDanhMuc.DisplayMember = "TenLoai";
+                cbDanhMuc.ValueMember = "MaLoai";
+                cbDanhMuc.DataSource = dt;
+                cbDanhMuc.SelectedIndexChanged += cbDanhMuc_SelectedIndexChanged;
+
+                if (dt.Rows.Count > 0)
                 {
-                    string sql = "SELECT MaLoai, TenLoai FROM LoaiMon ORDER BY MaLoai";
-                    SqlDataAdapter da = new SqlDataAdapter(sql, conn);
-                    DataTable dt = new DataTable();
-                    da.Fill(dt);
-
-                    cbDanhMuc.DisplayMember = "TenLoai";
-                    cbDanhMuc.ValueMember = "MaLoai";
-                    cbDanhMuc.DataSource = dt;
-
-                    if (dt.Rows.Count > 0)
-                    {
-                        LoadMonTheoLoaiSQL(dt.Rows[0]["MaLoai"].ToString());
-                    }
-                    else
-                    {
-                        cbMon.DataSource = null;
-                    }
+                    cbDanhMuc.SelectedIndex = 0;
+                    LoadMonTheoLoaiSQL(dt.Rows[0]["MaLoai"].ToString());
+                }
+                else
+                {
+                    cbMon.DataSource = null;
                 }
             }
             catch (Exception ex)
             {
+                ngatkn();
                 MessageBox.Show("Lỗi tải loại món từ SQL: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -139,26 +181,21 @@ namespace QuanLyQuanCafe
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connStr))
-                {
-                    string sql = @"SELECT MaMon, TenMon, GiaBan 
-                                 FROM Mon 
-                                 WHERE MaLoai = @MaLoai AND (TrangThai = 1 OR TrangThai IS NULL) 
-                                 ORDER BY TenMon";
-                    SqlCommand cmd = new SqlCommand(sql, conn);
-                    cmd.Parameters.AddWithValue("@MaLoai", maLoai);
+                ketnoi();
+                string sql = "select MaMon, TenMon, GiaBan from Mon where MaLoai = '" + maLoai + "' and (TrangThai = 1 or TrangThai is null) order by TenMon";
+                da = new SqlDataAdapter(sql, cnn);
+                dt = new DataTable();
+                da.Fill(dt);
 
-                    SqlDataAdapter da = new SqlDataAdapter(cmd);
-                    DataTable dt = new DataTable();
-                    da.Fill(dt);
+                cbMon.DisplayMember = "TenMon";
+                cbMon.ValueMember = "MaMon";
+                cbMon.DataSource = dt;
 
-                    cbMon.DisplayMember = "TenMon";
-                    cbMon.ValueMember = "MaMon";
-                    cbMon.DataSource = dt;
-                }
+                ngatkn();
             }
             catch (Exception ex)
             {
+                ngatkn();
                 MessageBox.Show("Lỗi tải món từ SQL: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -285,6 +322,8 @@ namespace QuanLyQuanCafe
             }
 
             banDangChon.CoNguoi = banDangChon.MonDaGoi.Count > 0;
+            capNhatTrangThaiBanSQL(banDangChon.MaBan, banDangChon.CoNguoi);
+
             VeSoDoBan();
             HienThiHoaDon();
         }
@@ -303,6 +342,8 @@ namespace QuanLyQuanCafe
                 banDangChon.MonDaGoi.Clear();
                 banDangChon.CoNguoi = false;
                 nmGiamGia.Value = 0;
+
+                capNhatTrangThaiBanSQL(banDangChon.MaBan, false);
 
                 VeSoDoBan();
                 HienThiHoaDon();
@@ -339,6 +380,9 @@ namespace QuanLyQuanCafe
             banDangChon.MonDaGoi.Clear();
             banDangChon.CoNguoi = false;
 
+            capNhatTrangThaiBanSQL(banDich.MaBan, true);
+            capNhatTrangThaiBanSQL(banDangChon.MaBan, false);
+
             ChonBan(banDich);
         }
 
@@ -366,6 +410,9 @@ namespace QuanLyQuanCafe
             banDangChon.MonDaGoi.Clear();
             banDangChon.CoNguoi = false;
 
+            capNhatTrangThaiBanSQL(banDich.MaBan, banDich.CoNguoi);
+            capNhatTrangThaiBanSQL(banDangChon.MaBan, false);
+
             ChonBan(banDich);
         }
 
@@ -384,12 +431,10 @@ namespace QuanLyQuanCafe
 
         private void label1_Click(object sender, EventArgs e)
         {
-
         }
 
         private void lblTongTien_Click(object sender, EventArgs e)
         {
-
         }
 
         private void frm_ThucDon_Click(object sender, EventArgs e)
@@ -400,13 +445,13 @@ namespace QuanLyQuanCafe
 
         private void frm_Ban_Click(object sender, EventArgs e)
         {
-            frm_Ban ban=new frm_Ban();
+            frm_Ban ban = new frm_Ban();
             ban.ShowDialog();
         }
 
         private void frm_NhanVien_Click(object sender, EventArgs e)
         {
-            frm_NhanVien nv = new frm_NhanVien();   
+            frm_NhanVien nv = new frm_NhanVien();
             nv.ShowDialog();
         }
 
@@ -418,7 +463,24 @@ namespace QuanLyQuanCafe
 
         private void cbDanhMuc_SelectedIndexChanged_1(object sender, EventArgs e)
         {
+        }
 
+        private void menuStrip2_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+
+        }
+
+        private void trợGiúpToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void hướngDẫnSửDụngToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (Hướng_dẫn_sử_dụng frm = new Hướng_dẫn_sử_dụng())
+            {
+                frm.ShowDialog(this);
+            }
         }
     }
 }

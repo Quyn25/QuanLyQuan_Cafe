@@ -54,6 +54,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Hướng dẫn sử dụng.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Hướng dẫn sử dụng.Designer.cs">
+      <DependentUpon>Hướng dẫn sử dụng.cs</DependentUpon>
+    </Compile>
     <Compile Include="login.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -94,6 +100,9 @@
     </Compile>
     <EmbeddedResource Include="Danh mục quản lý.resx">
       <DependentUpon>Danh mục quản lý.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Hướng dẫn sử dụng.resx">
+      <DependentUpon>Hướng dẫn sử dụng.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="login.resx">
       <DependentUpon>login.cs</DependentUpon>

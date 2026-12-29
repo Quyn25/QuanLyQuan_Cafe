@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frm_Ban));
             this.guna2AnimateWindow1 = new Guna.UI2.WinForms.Guna2AnimateWindow(this.components);
             this.pnlBanKhuVuc = new Guna.UI2.WinForms.Guna2Panel();
             this.btnThem = new Guna.UI2.WinForms.Guna2Button();
@@ -153,6 +154,8 @@
             this.cboTrangThai.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboTrangThai.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.cboTrangThai.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.cboTrangThai.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboTrangThai.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
             this.cboTrangThai.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cboTrangThai.ForeColor = System.Drawing.Color.Black;
             this.cboTrangThai.ItemHeight = 30;
@@ -164,9 +167,9 @@
             "",
             "",
             "● Đã đặt"});
-            this.cboTrangThai.Location = new System.Drawing.Point(28, 416);
+            this.cboTrangThai.Location = new System.Drawing.Point(14, 416);
             this.cboTrangThai.Name = "cboTrangThai";
-            this.cboTrangThai.Size = new System.Drawing.Size(231, 36);
+            this.cboTrangThai.Size = new System.Drawing.Size(388, 36);
             this.cboTrangThai.TabIndex = 9;
             // 
             // cboKhuVuc
@@ -178,7 +181,7 @@
             this.cboKhuVuc.FocusedColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.cboKhuVuc.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.cboKhuVuc.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.cboKhuVuc.ForeColor = System.Drawing.Color.Black;
+            this.cboKhuVuc.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
             this.cboKhuVuc.ItemHeight = 30;
             this.cboKhuVuc.Items.AddRange(new object[] {
             "Tầng 1",
@@ -188,9 +191,9 @@
             "",
             "",
             "Tầng 3"});
-            this.cboKhuVuc.Location = new System.Drawing.Point(28, 327);
+            this.cboKhuVuc.Location = new System.Drawing.Point(18, 325);
             this.cboKhuVuc.Name = "cboKhuVuc";
-            this.cboKhuVuc.Size = new System.Drawing.Size(231, 36);
+            this.cboKhuVuc.Size = new System.Drawing.Size(384, 36);
             this.cboKhuVuc.TabIndex = 8;
             // 
             // txtMaBan
@@ -204,14 +207,14 @@
             this.txtMaBan.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
             this.txtMaBan.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtMaBan.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtMaBan.ForeColor = System.Drawing.Color.Black;
             this.txtMaBan.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.txtMaBan.Location = new System.Drawing.Point(30, 132);
+            this.txtMaBan.IconLeft = ((System.Drawing.Image)(resources.GetObject("txtMaBan.IconLeft")));
+            this.txtMaBan.Location = new System.Drawing.Point(18, 123);
             this.txtMaBan.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtMaBan.Name = "txtMaBan";
             this.txtMaBan.PlaceholderText = "";
             this.txtMaBan.SelectedText = "";
-            this.txtMaBan.Size = new System.Drawing.Size(229, 48);
+            this.txtMaBan.Size = new System.Drawing.Size(384, 46);
             this.txtMaBan.TabIndex = 7;
             // 
             // txtTenBan
@@ -225,14 +228,14 @@
             this.txtTenBan.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
             this.txtTenBan.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtTenBan.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtTenBan.ForeColor = System.Drawing.Color.Black;
             this.txtTenBan.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.txtTenBan.Location = new System.Drawing.Point(30, 235);
+            this.txtTenBan.IconLeft = ((System.Drawing.Image)(resources.GetObject("txtTenBan.IconLeft")));
+            this.txtTenBan.Location = new System.Drawing.Point(17, 225);
             this.txtTenBan.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtTenBan.Name = "txtTenBan";
             this.txtTenBan.PlaceholderText = "";
             this.txtTenBan.SelectedText = "";
-            this.txtTenBan.Size = new System.Drawing.Size(229, 48);
+            this.txtTenBan.Size = new System.Drawing.Size(385, 42);
             this.txtTenBan.TabIndex = 6;
             // 
             // label1
@@ -249,36 +252,41 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(15, 105);
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(18, 94);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(68, 23);
+            this.label2.Size = new System.Drawing.Size(76, 25);
             this.label2.TabIndex = 2;
             this.label2.Text = "Mã bàn";
+            this.label2.Click += new System.EventHandler(this.label2_Click);
             // 
             // label3
             // 
             this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.Location = new System.Drawing.Point(13, 196);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(70, 23);
+            this.label3.Size = new System.Drawing.Size(79, 25);
             this.label3.TabIndex = 3;
             this.label3.Text = "Tên bàn";
             // 
             // label4
             // 
             this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.Location = new System.Drawing.Point(12, 287);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(71, 23);
+            this.label4.Size = new System.Drawing.Size(82, 25);
             this.label4.TabIndex = 4;
             this.label4.Text = "Khu vực";
             // 
             // label5
             // 
             this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label5.Location = new System.Drawing.Point(12, 378);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(87, 23);
+            this.label5.Size = new System.Drawing.Size(99, 25);
             this.label5.TabIndex = 5;
             this.label5.Text = "Trạng thái";
             // 
@@ -316,7 +324,7 @@
             this.txtTimKiem.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
             this.txtTimKiem.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(138)))), ((int)(((byte)(138)))));
             this.txtTimKiem.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.txtTimKiem.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtTimKiem.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtTimKiem.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtTimKiem.Location = new System.Drawing.Point(589, 84);
             this.txtTimKiem.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
@@ -384,7 +392,7 @@
             this.btnTang3.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(143)))), ((int)(((byte)(98)))), ((int)(((byte)(63)))));
             this.btnTang3.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnTang3.ForeColor = System.Drawing.Color.White;
-            this.btnTang3.Location = new System.Drawing.Point(426, 84);
+            this.btnTang3.Location = new System.Drawing.Point(440, 84);
             this.btnTang3.Name = "btnTang3";
             this.btnTang3.Size = new System.Drawing.Size(129, 45);
             this.btnTang3.TabIndex = 13;
@@ -411,7 +419,9 @@
             this.Controls.Add(this.pnlDanhSachBan);
             this.Controls.Add(this.pnlBanKhuVuc);
             this.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.MaximizeBox = false;
             this.Name = "frm_Ban";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Quản lý bàn & khu vực";
