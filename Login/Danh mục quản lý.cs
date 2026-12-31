@@ -1,7 +1,6 @@
 ﻿using Login;
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
@@ -11,28 +10,7 @@ namespace QuanLyQuanCafe
 {
     public partial class DanhMucQuanLy : Form
     {
-        SqlConnection cnn;
-        SqlCommand cmd;
-        SqlDataReader dr;
-        SqlDataAdapter da;
-        DataTable dt;
-        private string connStr = @"Data Source=DESKTOP-CCJ96GN\SQLEXPRESS;Initial Catalog=QL_QuanCafe;User ID=sa;Password=sa;";
-
-        // Chuoi ket noi CSDL
-        string chuoikn = @"Data Source=.;Initial Catalog=QL_QuanCafe;Integrated Security=False;User ID=sa;Password=lehoaiphuong_18;TrustServerCertificate=True;";
-
-        void ketnoi()
-        {
-            cnn = new SqlConnection(chuoikn);
-            if (cnn.State == ConnectionState.Closed)
-                cnn.Open();
-        }
-
-        void ngatkn()
-        {
-            if (cnn != null && cnn.State == ConnectionState.Open)
-                cnn.Close();
-        }
+        KNoi db = new KNoi();
 
         private class BanInfo
         {
@@ -49,6 +27,19 @@ namespace QuanLyQuanCafe
             public int SoLuong { get; set; }
             public decimal DonGia { get; set; }
             public decimal ThanhTien => SoLuong * DonGia;
+        }
+
+        private class LoaiMonItem
+        {
+            public string MaLoai { get; set; }
+            public string TenLoai { get; set; }
+        }
+
+        private class MonItem
+        {
+            public string MaMon { get; set; }
+            public string TenMon { get; set; }
+            public decimal GiaBan { get; set; }
         }
 
         private readonly Color MauBanTrong = Color.FromArgb(238, 220, 198);
@@ -87,20 +78,18 @@ namespace QuanLyQuanCafe
             }
         }
 
-        void capNhatTrangThaiBanSQL(string maBan, bool coKhach)
+        private void capNhatTrangThaiBanSQL(string maBan, bool coKhach)
         {
             try
             {
-                ketnoi();
                 string trangThai = coKhach ? "Có khách" : "Trống";
-                string sql = "update Ban set TrangThai = N'" + trangThai + "' where MaBan = '" + maBan + "'";
-                cmd = new SqlCommand(sql, cnn);
-                cmd.ExecuteNonQuery();
-                ngatkn();
+                string sql = "UPDATE Ban SET TrangThai = @TrangThai WHERE MaBan = @MaBan";
+                KNoi.ThucThi(sql,
+                    new SqlParameter("@TrangThai", trangThai),
+                    new SqlParameter("@MaBan", maBan));
             }
             catch (Exception ex)
             {
-                ngatkn();
                 MessageBox.Show("Lỗi cập nhật trạng thái bàn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -111,10 +100,8 @@ namespace QuanLyQuanCafe
 
             try
             {
-                ketnoi();
-                string sql = "select MaBan, TenBan, TrangThai from Ban order by MaBan";
-                cmd = new SqlCommand(sql, cnn);
-                dr = cmd.ExecuteReader();
+                string sql = "SELECT MaBan, TenBan, TrangThai FROM Ban ORDER BY MaBan";
+                SqlDataReader dr = db.DocDuLieu(sql);
 
                 while (dr.Read())
                 {
@@ -129,82 +116,111 @@ namespace QuanLyQuanCafe
                         CoNguoi = coKhach
                     });
                 }
-
-                dr.Close();
-                ngatkn();
             }
             catch (Exception ex)
             {
-                ngatkn();
                 MessageBox.Show("Lỗi tải danh sách bàn từ SQL: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                db.ngatketnoi();
             }
         }
 
         private void LoadLoaiMonTuSQL()
         {
+            List<LoaiMonItem> dsLoai = new List<LoaiMonItem>();
+
             try
             {
-                ketnoi();
-                string sql = "select MaLoai, TenLoai from LoaiMon order by MaLoai";
-                da = new SqlDataAdapter(sql, cnn);
-                dt = new DataTable();
-                da.Fill(dt);
-                ngatkn();
+                string sql = "SELECT MaLoai, TenLoai FROM LoaiMon ORDER BY MaLoai";
+                SqlDataReader dr = db.DocDuLieu(sql);
 
-                cbDanhMuc.SelectedIndexChanged -= cbDanhMuc_SelectedIndexChanged;
-                cbDanhMuc.DataSource = null;
-                cbDanhMuc.DisplayMember = "TenLoai";
-                cbDanhMuc.ValueMember = "MaLoai";
-                cbDanhMuc.DataSource = dt;
-                cbDanhMuc.SelectedIndexChanged += cbDanhMuc_SelectedIndexChanged;
-
-                if (dt.Rows.Count > 0)
+                while (dr.Read())
                 {
-                    cbDanhMuc.SelectedIndex = 0;
-                    LoadMonTheoLoaiSQL(dt.Rows[0]["MaLoai"].ToString());
-                }
-                else
-                {
-                    cbMon.DataSource = null;
+                    dsLoai.Add(new LoaiMonItem
+                    {
+                        MaLoai = dr["MaLoai"].ToString(),
+                        TenLoai = dr["TenLoai"].ToString()
+                    });
                 }
             }
             catch (Exception ex)
             {
-                ngatkn();
                 MessageBox.Show("Lỗi tải loại món từ SQL: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+            finally
+            {
+                db.ngatketnoi();
+            }
+
+            cbDanhMuc.SelectedIndexChanged -= cbDanhMuc_SelectedIndexChanged;
+            cbDanhMuc.DataSource = null;
+            cbDanhMuc.DisplayMember = "TenLoai";
+            cbDanhMuc.ValueMember = "MaLoai";
+            cbDanhMuc.DataSource = dsLoai;
+
+            if (dsLoai.Count > 0)
+            {
+                cbDanhMuc.SelectedIndex = 0;
+                LoadMonTheoLoaiSQL(dsLoai[0].MaLoai);
+            }
+            else
+            {
+                cbMon.DataSource = null;
+            }
+
+            cbDanhMuc.SelectedIndexChanged += cbDanhMuc_SelectedIndexChanged;
         }
 
         private void LoadMonTheoLoaiSQL(string maLoai)
         {
-            if (string.IsNullOrWhiteSpace(maLoai)) return;
+            if (string.IsNullOrWhiteSpace(maLoai))
+            {
+                cbMon.DataSource = null;
+                return;
+            }
+
+            List<MonItem> dsMon = new List<MonItem>();
 
             try
             {
-                ketnoi();
-                string sql = "select MaMon, TenMon, GiaBan from Mon where MaLoai = '" + maLoai + "' and (TrangThai = 1 or TrangThai is null) order by TenMon";
-                da = new SqlDataAdapter(sql, cnn);
-                dt = new DataTable();
-                da.Fill(dt);
+                string sql = @"SELECT MaMon, TenMon, GiaBan
+                               FROM Mon
+                               WHERE MaLoai = @MaLoai AND (TrangThai = 1 OR TrangThai IS NULL)
+                               ORDER BY TenMon";
+                SqlDataReader dr = db.DocDuLieu(sql, new SqlParameter("@MaLoai", maLoai));
 
-                cbMon.DisplayMember = "TenMon";
-                cbMon.ValueMember = "MaMon";
-                cbMon.DataSource = dt;
-
-                ngatkn();
+                while (dr.Read())
+                {
+                    dsMon.Add(new MonItem
+                    {
+                        MaMon = dr["MaMon"].ToString(),
+                        TenMon = dr["TenMon"].ToString(),
+                        GiaBan = dr["GiaBan"] != DBNull.Value ? Convert.ToDecimal(dr["GiaBan"]) : 0m
+                    });
+                }
             }
             catch (Exception ex)
             {
-                ngatkn();
                 MessageBox.Show("Lỗi tải món từ SQL: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+            finally
+            {
+                db.ngatketnoi();
+            }
+
+            cbMon.DataSource = null;
+            cbMon.DisplayMember = "TenMon";
+            cbMon.ValueMember = "MaMon";
+            cbMon.DataSource = dsMon;
         }
 
         private void cbDanhMuc_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cbDanhMuc.SelectedValue != null && !(cbDanhMuc.SelectedValue is DataRowView))
+            if (cbDanhMuc.SelectedItem is LoaiMonItem loai)
             {
-                LoadMonTheoLoaiSQL(cbDanhMuc.SelectedValue.ToString());
+                LoadMonTheoLoaiSQL(loai.MaLoai);
             }
         }
 
@@ -296,16 +312,12 @@ namespace QuanLyQuanCafe
 
         private void btnThemMon_Click(object sender, EventArgs e)
         {
-            if (banDangChon == null || cbMon.SelectedItem == null) return;
+            if (banDangChon == null || !(cbMon.SelectedItem is MonItem mon)) return;
 
-            if (!(cbMon.SelectedItem is DataRowView rowMon)) return;
-
-            string maMon = rowMon["MaMon"].ToString();
-            string tenMon = rowMon["TenMon"].ToString();
-            decimal donGia = Convert.ToDecimal(rowMon["GiaBan"]);
             int soLuong = (int)nmSoLuong.Value;
+            if (soLuong <= 0) return;
 
-            var monTonTai = banDangChon.MonDaGoi.FirstOrDefault(x => x.MaMon == maMon);
+            var monTonTai = banDangChon.MonDaGoi.FirstOrDefault(x => x.MaMon == mon.MaMon);
             if (monTonTai != null)
             {
                 monTonTai.SoLuong += soLuong;
@@ -314,10 +326,10 @@ namespace QuanLyQuanCafe
             {
                 banDangChon.MonDaGoi.Add(new ChiTietMon
                 {
-                    MaMon = maMon,
-                    TenMon = tenMon,
+                    MaMon = mon.MaMon,
+                    TenMon = mon.TenMon,
                     SoLuong = soLuong,
-                    DonGia = donGia
+                    DonGia = mon.GiaBan
                 });
             }
 
@@ -391,6 +403,12 @@ namespace QuanLyQuanCafe
             var banDich = cbBanDich.SelectedItem as BanInfo;
             if (banDangChon == null || banDich == null || banDangChon.MaBan == banDich.MaBan) return;
 
+            if (!banDangChon.CoNguoi)
+            {
+                MessageBox.Show("Bàn đang chọn không có khách.");
+                return;
+            }
+
             foreach (var mon in banDangChon.MonDaGoi)
             {
                 var trung = banDich.MonDaGoi.FirstOrDefault(x => x.MaMon == mon.MaMon);
@@ -421,6 +439,7 @@ namespace QuanLyQuanCafe
             HienThiHoaDon();
         }
 
+        // Các hàm rỗng bên dưới giữ nguyên để tránh lỗi Designer (CS1061)
         private void đăngXuấtToolStripMenuItem_Click(object sender, EventArgs e)
         {
         }
@@ -451,8 +470,6 @@ namespace QuanLyQuanCafe
 
         private void frm_NhanVien_Click(object sender, EventArgs e)
         {
-            frm_NhanVien nv = new frm_NhanVien();
-            nv.ShowDialog();
         }
 
         private void frm_ThongKe_Click(object sender, EventArgs e)
@@ -467,12 +484,10 @@ namespace QuanLyQuanCafe
 
         private void menuStrip2_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
-
         }
 
         private void trợGiúpToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
         }
 
         private void hướngDẫnSửDụngToolStripMenuItem_Click(object sender, EventArgs e)

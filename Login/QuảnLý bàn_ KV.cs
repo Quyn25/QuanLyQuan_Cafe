@@ -6,31 +6,12 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
+using QuanLyQuanCafe;
 
 namespace Login
 {
     public partial class frm_Ban : Form
     {
-        SqlConnection cnn;
-        SqlCommand cmd;
-        SqlDataReader dr;
-        SqlDataAdapter da;
-        DataTable dt;
-        private readonly string _chuoikn = @"Data Source=DESKTOP-CCJ96GN\SQLEXPRESS;Initial Catalog=QL_QuanCafe;User ID=sa;Password=sa;";
-
-        string chuoikn = @"Data Source=.;Initial Catalog=QL_QuanCafe;User ID=sa;Password=lehoaiphuong_18;";
-
-        void ketnoi()
-        {
-            cnn = new SqlConnection(chuoikn);
-            if (cnn.State == ConnectionState.Closed) cnn.Open();
-        }
-
-        void ngatkn()
-        {
-            if (cnn != null && cnn.State == ConnectionState.Open) cnn.Close();
-        }
-
         private class BanModel
         {
             public string MaBan { get; set; }
@@ -47,16 +28,16 @@ namespace Login
             public override string ToString() => TenKhuVuc;
         }
 
-        List<BanModel> _danhSachBan = new List<BanModel>();
-        string _khuVucDangChon = "Tất cả";
-        string _maBanDangChon = null;
+        private readonly List<BanModel> _danhSachBan = new List<BanModel>();
+        private string _khuVucDangChon = "Tất cả";
+        private string _maBanDangChon = null;
 
         public frm_Ban()
         {
             InitializeComponent();
         }
 
-        bool XacNhan(string noiDung)
+        private bool XacNhan(string noiDung)
         {
             return MessageBox.Show(noiDung, "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
         }
@@ -73,68 +54,64 @@ namespace Login
             LoadDanhSachBan();
         }
 
-        void LoadKhuVuc()
+        private void LoadKhuVuc()
         {
             cboKhuVuc.Items.Clear();
             try
             {
-                ketnoi();
-                cmd = new SqlCommand("select MaKhuVuc, TenKhuVuc from KhuVuc order by MaKhuVuc", cnn);
-                dr = cmd.ExecuteReader();
-                while (dr.Read())
+                DataTable dtKV = KNoi.LayDuLieu("SELECT MaKhuVuc, TenKhuVuc FROM KhuVuc ORDER BY MaKhuVuc");
+                foreach (DataRow row in dtKV.Rows)
                 {
                     cboKhuVuc.Items.Add(new KhuVucItem
                     {
-                        MaKhuVuc = dr["MaKhuVuc"].ToString(),
-                        TenKhuVuc = dr["TenKhuVuc"].ToString()
+                        MaKhuVuc = row["MaKhuVuc"].ToString(),
+                        TenKhuVuc = row["TenKhuVuc"].ToString()
                     });
                 }
-                dr.Close();
-                ngatkn();
 
-                if (cboKhuVuc.Items.Count > 0) cboKhuVuc.SelectedIndex = 0;
+                if (cboKhuVuc.Items.Count > 0)
+                    cboKhuVuc.SelectedIndex = 0;
             }
             catch (Exception ex)
             {
-                ngatkn();
                 MessageBox.Show("Lỗi tải khu vực: " + ex.Message, "Lỗi SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        void LoadDanhSachBan()
+        private void LoadDanhSachBan()
         {
             _danhSachBan.Clear();
             try
             {
-                ketnoi();
-                string sql = "select b.MaBan, b.TenBan, b.MaKhuVuc, isnull(kv.TenKhuVuc, b.MaKhuVuc) as TenKhuVuc, isnull(b.TrangThai, N'Trống') as TrangThai " +
-                             "from Ban b left join KhuVuc kv on b.MaKhuVuc = kv.MaKhuVuc order by b.MaBan";
-                cmd = new SqlCommand(sql, cnn);
-                dr = cmd.ExecuteReader();
-                while (dr.Read())
+                string sql = @"SELECT b.MaBan, b.TenBan, b.MaKhuVuc,
+                                      ISNULL(kv.TenKhuVuc, b.MaKhuVuc) AS TenKhuVuc,
+                                      ISNULL(b.TrangThai, N'Trống') AS TrangThai
+                               FROM Ban b
+                               LEFT JOIN KhuVuc kv ON b.MaKhuVuc = kv.MaKhuVuc
+                               ORDER BY b.MaBan";
+
+                DataTable dtBan = KNoi.LayDuLieu(sql);
+                foreach (DataRow row in dtBan.Rows)
                 {
                     _danhSachBan.Add(new BanModel
                     {
-                        MaBan = dr["MaBan"].ToString(),
-                        TenBan = dr["TenBan"].ToString(),
-                        MaKhuVuc = dr["MaKhuVuc"].ToString(),
-                        TenKhuVuc = dr["TenKhuVuc"].ToString(),
-                        TrangThai = dr["TrangThai"].ToString()
+                        MaBan = row["MaBan"].ToString(),
+                        TenBan = row["TenBan"].ToString(),
+                        MaKhuVuc = row["MaKhuVuc"].ToString(),
+                        TenKhuVuc = row["TenKhuVuc"].ToString(),
+                        TrangThai = row["TrangThai"].ToString()
                     });
                 }
-                dr.Close();
-                ngatkn();
 
                 HienThiDanhSachBan();
             }
             catch (Exception ex)
             {
-                ngatkn();
                 MessageBox.Show("Lỗi tải danh sách bàn: " + ex.Message, "Lỗi SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        void GanSuKien()
+        private void GanSuKien()
         {
             btnTatCa.Click += (s, e) => { _khuVucDangChon = "Tất cả"; CapNhatMauTabKhuVuc(); HienThiDanhSachBan(); };
             btnTang1.Click += (s, e) => { _khuVucDangChon = "Tầng 1"; CapNhatMauTabKhuVuc(); HienThiDanhSachBan(); };
@@ -149,7 +126,7 @@ namespace Login
             btnLamMoi.Click += BtnLamMoi_Click;
         }
 
-        void CapNhatMauTabKhuVuc()
+        private void CapNhatMauTabKhuVuc()
         {
             Color mauDangChon = Color.FromArgb(143, 98, 63);
             Color mauChuaChon = Color.FromArgb(238, 230, 219);
@@ -161,7 +138,7 @@ namespace Login
             SetTabStyle(btnTang3, _khuVucDangChon == "Tầng 3", mauDangChon, mauChuaChon, chuNau);
         }
 
-        void SetTabStyle(Guna.UI2.WinForms.Guna2Button btn, bool active, Color activeBg, Color inactiveBg, Color inactiveFg)
+        private void SetTabStyle(Guna.UI2.WinForms.Guna2Button btn, bool active, Color activeBg, Color inactiveBg, Color inactiveFg)
         {
             btn.FillColor = active ? activeBg : inactiveBg;
             btn.ForeColor = active ? Color.White : inactiveFg;
@@ -182,30 +159,33 @@ namespace Login
 
             try
             {
-                ketnoi();
-                cmd = new SqlCommand("select count(*) from Ban where MaBan = '" + maBan + "'", cnn);
-                if ((int)cmd.ExecuteScalar() > 0)
+                object countObj = KNoi.LayGiaTri(
+                    "SELECT COUNT(*) FROM Ban WHERE MaBan = @MaBan",
+                    new SqlParameter("@MaBan", maBan));
+
+                if (Convert.ToInt32(countObj) > 0)
                 {
-                    ngatkn();
                     MessageBox.Show("Mã bàn này đã tồn tại trong cơ sở dữ liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-                ngatkn();
 
                 if (!XacNhan($"Bạn có chắc chắn muốn thêm bàn '{tenBan}' ({maBan}) không?")) return;
 
-                ketnoi();
-                string sql = "insert into Ban values('" + maBan + "', N'" + tenBan + "', '" + kvChon.MaKhuVuc + "', N'" + trangThai + "')";
-                cmd = new SqlCommand(sql, cnn);
-                cmd.ExecuteNonQuery();
-                ngatkn();
+                string sql = @"INSERT INTO Ban (MaBan, TenBan, MaKhuVuc, TrangThai)
+                               VALUES (@MaBan, @TenBan, @MaKhuVuc, @TrangThai)";
 
+                KNoi.ThucThi(sql,
+                    new SqlParameter("@MaBan", maBan),
+                    new SqlParameter("@TenBan", tenBan),
+                    new SqlParameter("@MaKhuVuc", kvChon.MaKhuVuc),
+                    new SqlParameter("@TrangThai", trangThai));
+
+                MessageBox.Show("Thêm bàn thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadDanhSachBan();
                 LamMoiForm();
             }
             catch (Exception ex)
             {
-                ngatkn();
                 MessageBox.Show("Lỗi thêm bàn: " + ex.Message, "Lỗi SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -227,11 +207,15 @@ namespace Login
 
             try
             {
-                ketnoi();
-                string sql = "update Ban set TenBan = N'" + tenBan + "', MaKhuVuc = '" + kvChon.MaKhuVuc + "', TrangThai = N'" + trangThai + "' where MaBan = '" + maBan + "'";
-                cmd = new SqlCommand(sql, cnn);
-                int rows = cmd.ExecuteNonQuery();
-                ngatkn();
+                string sql = @"UPDATE Ban
+                               SET TenBan = @TenBan, MaKhuVuc = @MaKhuVuc, TrangThai = @TrangThai
+                               WHERE MaBan = @MaBan";
+
+                int rows = KNoi.ThucThi(sql,
+                    new SqlParameter("@TenBan", tenBan),
+                    new SqlParameter("@MaKhuVuc", kvChon.MaKhuVuc),
+                    new SqlParameter("@TrangThai", trangThai),
+                    new SqlParameter("@MaBan", maBan));
 
                 if (rows == 0)
                 {
@@ -239,11 +223,11 @@ namespace Login
                     return;
                 }
 
+                MessageBox.Show("Cập nhật bàn thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadDanhSachBan();
             }
             catch (Exception ex)
             {
-                ngatkn();
                 MessageBox.Show("Lỗi cập nhật bàn: " + ex.Message, "Lỗi SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -261,18 +245,21 @@ namespace Login
 
             try
             {
-                ketnoi();
-                cmd = new SqlCommand("delete from Ban where MaBan = '" + maBan + "'", cnn);
-                cmd.ExecuteNonQuery();
-                ngatkn();
+                KNoi.ThucThi(
+                    "DELETE FROM Ban WHERE MaBan = @MaBan",
+                    new SqlParameter("@MaBan", maBan));
 
+                MessageBox.Show("Xóa bàn thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadDanhSachBan();
                 LamMoiForm();
             }
+            catch (SqlException ex) when (ex.Number == 547)
+            {
+                MessageBox.Show("Không thể xóa bàn vì đang có hóa đơn liên kết.", "Cảnh báo ràng buộc", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
             catch (Exception ex)
             {
-                ngatkn();
-                MessageBox.Show("Lỗi xóa bàn (có thể bàn đang có hóa đơn liên kết): " + ex.Message, "Lỗi SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi xóa bàn: " + ex.Message, "Lỗi SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -282,7 +269,7 @@ namespace Login
             LamMoiForm();
         }
 
-        void LamMoiForm()
+        private void LamMoiForm()
         {
             _maBanDangChon = null;
             txtMaBan.Clear();
@@ -292,7 +279,7 @@ namespace Login
             if (cboTrangThai.Items.Count > 0) cboTrangThai.SelectedIndex = 0;
         }
 
-        void HienThiDanhSachBan()
+        private void HienThiDanhSachBan()
         {
             string tuKhoa = txtTimKiem.Text.Trim().ToLower();
 
@@ -316,7 +303,7 @@ namespace Login
             btnTang3.Text = $"Tầng 3 ({_danhSachBan.Count(x => x.TenKhuVuc == "Tầng 3")})";
         }
 
-        Panel TaoTheBan(BanModel ban)
+        private Panel TaoTheBan(BanModel ban)
         {
             Color mauTrangThai = Color.FromArgb(62, 168, 114);
             if (ban.TrangThai == "Có khách") mauTrangThai = Color.FromArgb(224, 92, 92);

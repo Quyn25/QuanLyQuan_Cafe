@@ -1,95 +1,96 @@
 ﻿using QuanLyQuanCafe;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Data.SqlClient;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Login
 {
     public partial class login : Form
     {
+        public static string TenDangNhapHienTai = "";
+        KNoi db = new KNoi();
+
         public login()
         {
             InitializeComponent();
         }
-        SqlConnection cnn;
-        SqlCommand cmd;
-        SqlDataReader dr;
-        SqlDataAdapter da;
-        DataTable dt;
-        string chuoikn = @"Data Source=DESKTOP-CCJ96GN\SQLEXPRESS;Initial Catalog=QL_QuanCafe;User ID=sa;Trust Server Certificate=True";
-        void ketnoi()
-        {
-            cnn = new SqlConnection(chuoikn);
-            if (cnn.State == ConnectionState.Closed)
-                cnn.Open();
-        }
-        void ngatketnoi()
-        {
-            cnn = new SqlConnection(chuoikn);
-            if (cnn.State == ConnectionState.Closed)
-                cnn.Close();
-        }
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void Form1_Leave(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txt_ten_TextChanged(object sender, EventArgs e)
-        {
-
-        }
 
         private void txt_ten_Leave(object sender, EventArgs e)
         {
-            Control ctr = (Control)sender;
-            if (ctr.Text.Trim().Length == 0)
-                this.errorProvider1.SetError(txt_ten, "Tên đăng nhập không được để trống!");
+            if (txt_ten.Text.Trim().Length == 0)
+                errorProvider1.SetError(txt_ten, "Tên đăng nhập không được để trống!");
             else
-                this.errorProvider1.Clear();
+                errorProvider1.SetError(txt_ten, "");
         }
 
         private void txt_mk_TextChanged(object sender, EventArgs e)
         {
-            Control ctr = (Control)sender;
-            if (ctr.Text.Trim().Length == 0)
-                this.errorProvider1.SetError(txt_ten, "Mật khẩu không được để trống!");
+            if (txt_mk.Text.Trim().Length == 0)
+                errorProvider1.SetError(txt_mk, "Mật khẩu không được để trống!");
             else
-                this.errorProvider1.Clear();
+                errorProvider1.SetError(txt_mk, "");
         }
 
         private void btn_ĐN_Click(object sender, EventArgs e)
         {
-            if (this.txt_ten.Text == "admin" && this.txt_mk.Text == "123")
-            {
-                MessageBox.Show("Đăng nhập thành công!", "Thông báo",
-                                MessageBoxButtons.OK, MessageBoxIcon.Information);
-                this.Hide();
-                // Khởi tạo và hiển thị Form màn hình làm việc mới (thay Form2 bằng tên Form của bạn, ví dụ: FrmMain)
-                DanhMucQuanLy fMain = new DanhMucQuanLy();
-                fMain.ShowDialog();
+            string user = txt_ten.Text.Trim();
+            string pass = txt_mk.Text.Trim();
 
-                // Đóng hoàn toàn Form đăng nhập sau khi thoát màn hình chính
-                this.Close();
-            }
-            else
+            if (string.IsNullOrEmpty(user))
             {
-                MessageBox.Show("Tên đăng nhập hoặc mật khẩu không chính xác. Vui lòng thử lại!", "Lỗi đăng nhập",
-                                MessageBoxButtons.OK, MessageBoxIcon.Error);
-                this.txt_mk.Clear();
-                this.txt_mk.Focus();
+                errorProvider1.SetError(txt_ten, "Tên đăng nhập không được để trống!");
+                txt_ten.Focus();
+                return;
             }
+
+            if (string.IsNullOrEmpty(pass))
+            {
+                errorProvider1.SetError(txt_mk, "Mật khẩu không được để trống!");
+                txt_mk.Focus();
+                return;
+            }
+
+            errorProvider1.SetError(txt_ten, "");
+            errorProvider1.SetError(txt_mk, "");
+
+            try
+            {
+                string sql = "SELECT COUNT(*) FROM TaiKhoan WHERE TenDangNhap = @User AND MatKhau = @Pass";
+                object ketQua = KNoi.LayGiaTri(
+                    sql,
+                    new SqlParameter("@User", user),
+                    new SqlParameter("@Pass", pass)
+                );
+
+                int soLuong = (ketQua != null && ketQua != DBNull.Value) ? Convert.ToInt32(ketQua) : 0;
+
+                if (soLuong > 0)
+                {
+                    TenDangNhapHienTai = user;
+
+                    MessageBox.Show("Đăng nhập thành công!", "Thông báo",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    this.Hide();
+                    DanhMucQuanLy fMain = new DanhMucQuanLy();
+                    fMain.ShowDialog();
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Tên đăng nhập hoặc mật khẩu không chính xác. Vui lòng thử lại!", "Lỗi đăng nhập",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    txt_mk.Clear();
+                    errorProvider1.SetError(txt_mk, "");
+                    txt_mk.Focus();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi kết nối CSDL: " + ex.Message, "Lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            
         }
 
         private void txt_mk_IconRightClick(object sender, EventArgs e)
@@ -97,9 +98,21 @@ namespace Login
             txt_mk.UseSystemPasswordChar = !txt_mk.UseSystemPasswordChar;
         }
 
+        // Giữ lại các hàm sự kiện rỗng để tránh lỗi Designer (CS1061)
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+        }
+
+        private void Form1_Leave(object sender, EventArgs e)
+        {
+        }
+
+        private void txt_ten_TextChanged(object sender, EventArgs e)
+        {
+        }
+
         private void login_Load(object sender, EventArgs e)
         {
-
         }
     }
 }

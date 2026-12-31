@@ -33,10 +33,8 @@
             this.admiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.frm_ThucDon = new System.Windows.Forms.ToolStripMenuItem();
             this.frm_Ban = new System.Windows.Forms.ToolStripMenuItem();
-            this.frm_NhanVien = new System.Windows.Forms.ToolStripMenuItem();
             this.frm_ThongKe = new System.Windows.Forms.ToolStripMenuItem();
             this.thôngTinTàiKhoảnToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.đăngXuấtToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.đổiMậtKhẩuToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.thoátToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.trợGiúpToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -89,7 +87,6 @@
             this.admiToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.frm_ThucDon,
             this.frm_Ban,
-            this.frm_NhanVien,
             this.frm_ThongKe});
             this.admiToolStripMenuItem.Name = "admiToolStripMenuItem";
             this.admiToolStripMenuItem.Size = new System.Drawing.Size(67, 24);
@@ -113,14 +110,6 @@
             this.frm_Ban.Text = "Quản lý bàn và khu vực ";
             this.frm_Ban.Click += new System.EventHandler(this.frm_Ban_Click);
             // 
-            // frm_NhanVien
-            // 
-            this.frm_NhanVien.Image = ((System.Drawing.Image)(resources.GetObject("frm_NhanVien.Image")));
-            this.frm_NhanVien.Name = "frm_NhanVien";
-            this.frm_NhanVien.Size = new System.Drawing.Size(295, 26);
-            this.frm_NhanVien.Text = "Quản lý nhân viên ";
-            this.frm_NhanVien.Click += new System.EventHandler(this.frm_NhanVien_Click);
-            // 
             // frm_ThongKe
             // 
             this.frm_ThongKe.Image = ((System.Drawing.Image)(resources.GetObject("frm_ThongKe.Image")));
@@ -133,19 +122,11 @@
             // thôngTinTàiKhoảnToolStripMenuItem
             // 
             this.thôngTinTàiKhoảnToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.đăngXuấtToolStripMenuItem,
             this.đổiMậtKhẩuToolStripMenuItem,
             this.thoátToolStripMenuItem});
             this.thôngTinTàiKhoảnToolStripMenuItem.Name = "thôngTinTàiKhoảnToolStripMenuItem";
             this.thôngTinTàiKhoảnToolStripMenuItem.Size = new System.Drawing.Size(151, 24);
             this.thôngTinTàiKhoảnToolStripMenuItem.Text = "Thông tin tài khoản";
-            // 
-            // đăngXuấtToolStripMenuItem
-            // 
-            this.đăngXuấtToolStripMenuItem.Name = "đăngXuấtToolStripMenuItem";
-            this.đăngXuấtToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
-            this.đăngXuấtToolStripMenuItem.Text = "Đăng xuất";
-            this.đăngXuấtToolStripMenuItem.Click += new System.EventHandler(this.đăngXuấtToolStripMenuItem_Click);
             // 
             // đổiMậtKhẩuToolStripMenuItem
             // 
@@ -475,9 +456,7 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.ToolStripMenuItem frm_ThucDon;
         private System.Windows.Forms.ToolStripMenuItem frm_Ban;
-        private System.Windows.Forms.ToolStripMenuItem frm_NhanVien;
         private System.Windows.Forms.ToolStripMenuItem frm_ThongKe;
-        private System.Windows.Forms.ToolStripMenuItem đăngXuấtToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem đổiMậtKhẩuToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem thoátToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem giớiThiệuToolStripMenuItem;

@@ -4,6 +4,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Globalization;
 using System.Windows.Forms;
+using QuanLyQuanCafe;
 
 namespace Login
 {
@@ -14,32 +15,15 @@ namespace Login
             InitializeComponent();
         }
 
-        SqlConnection cnn;
-        SqlCommand cmd;
-        SqlDataReader dr;
-        SqlDataAdapter da;
-        DataTable dt;
-
-        string chuoikn = @"Data Source=DESKTOP-CCJ96GN\SQLEXPRESS;Initial Catalog=QL_QuanCafe;User ID=sa;Password=sa;";
-        void ketnoi()
-        {
-            if (cnn == null)
-                cnn = new SqlConnection(chuoikn);
-            if (cnn.State == ConnectionState.Closed)
-                cnn.Open();
-        }
-
-        void ngatketnoi()
-        {
-            if (cnn != null && cnn.State == ConnectionState.Open)
-                cnn.Close();
-        }
+        // Dùng lại DataTable cho tìm kiếm RowFilter; kết nối đi qua KNoi
+        private DataTable dt;
 
         private void frm_ThucDon_Shown(object sender, EventArgs e)
         {
-            this.ActiveControl = txt_IDmon; // Hoặc txt_IDmon nếu bạn nhập mã tay
+            this.ActiveControl = txt_IDmon;
             txt_IDmon.Focus();
         }
+
         public static class TienIch
         {
             private static readonly CultureInfo Vn = new CultureInfo("vi-VN");
@@ -81,21 +65,17 @@ namespace Login
 
         private void frm_ThucDon_Load(object sender, EventArgs e)
         {
-            cnn = new SqlConnection(chuoikn);
             LoadLoaiMon();
             LoadDuLieu();
             LamMoi();
         }
 
-        // 1. Nạp danh mục Loại món 
+        // 1. Nạp danh mục Loại món
         private void LoadLoaiMon()
         {
             try
             {
-                string sql = "SELECT MaLoai, TenLoai FROM LoaiMon";
-                da = new SqlDataAdapter(sql, cnn);
-                DataTable dtLoai = new DataTable();
-                da.Fill(dtLoai);
+                DataTable dtLoai = KNoi.LayDuLieu("SELECT MaLoai, TenLoai FROM LoaiMon");
 
                 cbo_Danhmuc.DisplayMember = "TenLoai";
                 cbo_Danhmuc.ValueMember = "MaLoai";
@@ -124,13 +104,13 @@ namespace Login
                                FROM Mon m 
                                LEFT JOIN LoaiMon l ON m.MaLoai = l.MaLoai";
 
-                da = new SqlDataAdapter(sql, cnn);
-                dt = new DataTable();
-                da.Fill(dt);
+                dt = KNoi.LayDuLieu(sql);
                 dgv_ThucDon.DataSource = dt;
 
                 if (dgv_ThucDon.Columns["MaLoai"] != null)
                     dgv_ThucDon.Columns["MaLoai"].Visible = false;
+
+                TienIch.DinhDangCotTien(dgv_ThucDon, "Giá Bán", "Giá Nhập");
             }
             catch (Exception ex)
             {
@@ -148,7 +128,8 @@ namespace Login
                 return;
             }
 
-            if (!decimal.TryParse(txt_giaMon.Text.Trim(), out decimal giaBan) || !decimal.TryParse(txt_giaNhap.Text.Trim(), out decimal giaNhap))
+            if (!TienIch.LayGiaTriTien(txt_giaMon.Text, out decimal giaBan) ||
+                !TienIch.LayGiaTriTien(txt_giaNhap.Text, out decimal giaNhap))
             {
                 MessageBox.Show("Giá bán và Giá nhập phải là số hợp lệ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -160,41 +141,34 @@ namespace Login
                 return;
             }
 
-            //hiện thông báo 
-            DialogResult xacNhan = MessageBox.Show($"Bạn có chắc chắn muốn thêm món \"{txt_NameMon.Text.Trim()}\" vào thực đơn không?",
-                                           "Xác nhận thêm", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DialogResult xacNhan = MessageBox.Show(
+                $"Bạn có chắc chắn muốn thêm món \"{txt_NameMon.Text.Trim()}\" vào thực đơn không?",
+                "Xác nhận thêm", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (xacNhan == DialogResult.No) return;
 
             try
             {
-                ketnoi();
-                // Lưu ý: Nếu bảng Mon không tự tăng MaMon mà bạn nhập tay txt_IDmon thì thêm cột MaMon vào câu INSERT
                 string sql = @"INSERT INTO Mon (MaMon, TenMon, MaLoai, GiaBan, GiaNhap, DVT, SoLuongTon, TrangThai) 
                                VALUES (@MaMon, @TenMon, @MaLoai, @GiaBan, @GiaNhap, @DVT, @SoLuongTon, @TrangThai)";
 
-                cmd = new SqlCommand(sql, cnn);
-                cmd.Parameters.AddWithValue("@MaMon", txt_IDmon.Text.Trim());
-                cmd.Parameters.AddWithValue("@TenMon", txt_NameMon.Text.Trim());
-                cmd.Parameters.AddWithValue("@MaLoai", cbo_Danhmuc.SelectedValue);
-                cmd.Parameters.AddWithValue("@GiaBan", giaBan);
-                cmd.Parameters.AddWithValue("@GiaNhap", giaNhap);
-                cmd.Parameters.AddWithValue("@DVT", string.IsNullOrWhiteSpace(cbo_DVtinh.Text) ? "Ly" : cbo_DVtinh.Text.Trim());
-                cmd.Parameters.AddWithValue("@SoLuongTon", slTon);
-                cmd.Parameters.AddWithValue("@TrangThai", cbo_TrangThai.Text == "Đang bán" ? 1 : 0);
+                KNoi.ThucThi(sql,
+                    new SqlParameter("@MaMon", txt_IDmon.Text.Trim()),
+                    new SqlParameter("@TenMon", txt_NameMon.Text.Trim()),
+                    new SqlParameter("@MaLoai", cbo_Danhmuc.SelectedValue ?? DBNull.Value),
+                    new SqlParameter("@GiaBan", giaBan),
+                    new SqlParameter("@GiaNhap", giaNhap),
+                    new SqlParameter("@DVT", string.IsNullOrWhiteSpace(cbo_DVtinh.Text) ? "Ly" : cbo_DVtinh.Text.Trim()),
+                    new SqlParameter("@SoLuongTon", slTon),
+                    new SqlParameter("@TrangThai", cbo_TrangThai.Text == "Đang bán" ? 1 : 0)
+                );
 
-                cmd.ExecuteNonQuery();
                 MessageBox.Show("Thêm món mới thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
                 LoadDuLieu();
                 LamMoi();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi khi thêm món: " + ex.Message, "Lỗi SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            finally
-            {
-                ngatketnoi();
             }
         }
 
@@ -207,7 +181,8 @@ namespace Login
                 return;
             }
 
-            if (!decimal.TryParse(txt_giaMon.Text.Trim(), out decimal giaBan) || !decimal.TryParse(txt_giaNhap.Text.Trim(), out decimal giaNhap))
+            if (!TienIch.LayGiaTriTien(txt_giaMon.Text, out decimal giaBan) ||
+                !TienIch.LayGiaTriTien(txt_giaNhap.Text, out decimal giaNhap))
             {
                 MessageBox.Show("Giá bán và Giá nhập phải là số hợp lệ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -218,14 +193,14 @@ namespace Login
                 MessageBox.Show("Số lượng tồn phải là số nguyên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            //hiện thông báo 
-            DialogResult xacNhan = MessageBox.Show($"Bạn có chắc chắn muốn cập nhật thông tin cho món \"{txt_NameMon.Text.Trim()}\" không?",
-                                           "Xác nhận sửa", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            DialogResult xacNhan = MessageBox.Show(
+                $"Bạn có chắc chắn muốn cập nhật thông tin cho món \"{txt_NameMon.Text.Trim()}\" không?",
+                "Xác nhận sửa", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (xacNhan == DialogResult.No) return;
 
             try
             {
-                ketnoi();
                 string sql = @"UPDATE Mon 
                                SET TenMon = @TenMon, 
                                    MaLoai = @MaLoai, 
@@ -236,17 +211,17 @@ namespace Login
                                    TrangThai = @TrangThai 
                                WHERE MaMon = @MaMon";
 
-                cmd = new SqlCommand(sql, cnn);
-                cmd.Parameters.AddWithValue("@MaMon", txt_IDmon.Text.Trim());
-                cmd.Parameters.AddWithValue("@TenMon", txt_NameMon.Text.Trim());
-                cmd.Parameters.AddWithValue("@MaLoai", cbo_Danhmuc.SelectedValue);
-                cmd.Parameters.AddWithValue("@GiaBan", giaBan);
-                cmd.Parameters.AddWithValue("@GiaNhap", giaNhap);
-                cmd.Parameters.AddWithValue("@DVT", cbo_DVtinh.Text.Trim());
-                cmd.Parameters.AddWithValue("@SoLuongTon", slTon);
-                cmd.Parameters.AddWithValue("@TrangThai", cbo_TrangThai.Text == "Đang bán" ? 1 : 0);
+                int rows = KNoi.ThucThi(sql,
+                    new SqlParameter("@MaMon", txt_IDmon.Text.Trim()),
+                    new SqlParameter("@TenMon", txt_NameMon.Text.Trim()),
+                    new SqlParameter("@MaLoai", cbo_Danhmuc.SelectedValue ?? DBNull.Value),
+                    new SqlParameter("@GiaBan", giaBan),
+                    new SqlParameter("@GiaNhap", giaNhap),
+                    new SqlParameter("@DVT", cbo_DVtinh.Text.Trim()),
+                    new SqlParameter("@SoLuongTon", slTon),
+                    new SqlParameter("@TrangThai", cbo_TrangThai.Text == "Đang bán" ? 1 : 0)
+                );
 
-                int rows = cmd.ExecuteNonQuery();
                 if (rows > 0)
                 {
                     MessageBox.Show("Cập nhật thông tin món thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -257,10 +232,6 @@ namespace Login
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi khi sửa dữ liệu: " + ex.Message, "Lỗi SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            finally
-            {
-                ngatketnoi();
             }
         }
 
@@ -273,18 +244,19 @@ namespace Login
                 return;
             }
 
-            DialogResult hoi = MessageBox.Show($"Bạn có chắc chắn muốn xóa món {txt_NameMon.Text} không?", "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DialogResult hoi = MessageBox.Show(
+                $"Bạn có chắc chắn muốn xóa món {txt_NameMon.Text} không?",
+                "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (hoi == DialogResult.No) return;
 
             try
             {
-                ketnoi();
-                cmd = new SqlCommand("DELETE FROM Mon WHERE MaMon = @MaMon", cnn);
-                cmd.Parameters.AddWithValue("@MaMon", txt_IDmon.Text.Trim());
+                KNoi.ThucThi(
+                    "DELETE FROM Mon WHERE MaMon = @MaMon",
+                    new SqlParameter("@MaMon", txt_IDmon.Text.Trim())
+                );
 
-                cmd.ExecuteNonQuery();
                 MessageBox.Show("Xóa món thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
                 LoadDuLieu();
                 LamMoi();
             }
@@ -296,33 +268,31 @@ namespace Login
             {
                 MessageBox.Show("Lỗi khi xóa: " + ex.Message, "Lỗi SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            finally
-            {
-                ngatketnoi();
-            }
         }
+
         // 8. Nút LÀM MỚI
-                private void btn_lamMoi_Click(object sender, EventArgs e)
-                {
-                    LamMoi();
-                    MessageBox.Show("Đã làm mới toàn bộ ô nhập liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                private void LamMoi()
-                {
-                    txt_IDmon.Clear();
-                    txt_IDmon.Enabled = true;
-                    txt_NameMon.Clear();
-                    txt_giaMon.Text = "";
-                    txt_giaNhap.Text = "";
-                    txt_SLton.Text = "";
+        private void btn_lamMoi_Click(object sender, EventArgs e)
+        {
+            LamMoi();
+            MessageBox.Show("Đã làm mới toàn bộ ô nhập liệu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
 
-                    if (cbo_Danhmuc.Items.Count > 0) cbo_Danhmuc.SelectedIndex = 0;
-                    if (cbo_DVtinh.Items.Count > 0) cbo_DVtinh.SelectedIndex = 0;
-                    if (cbo_TrangThai.Items.Count > 0) cbo_TrangThai.SelectedIndex = 0;
+        private void LamMoi()
+        {
+            txt_IDmon.Clear();
+            txt_IDmon.Enabled = true;
+            txt_NameMon.Clear();
+            txt_giaMon.Text = "";
+            txt_giaNhap.Text = "";
+            txt_SLton.Text = "";
 
-                    txt_IDmon.Focus();
-                }
-        
+            if (cbo_Danhmuc.Items.Count > 0) cbo_Danhmuc.SelectedIndex = 0;
+            if (cbo_DVtinh.Items.Count > 0) cbo_DVtinh.SelectedIndex = 0;
+            if (cbo_TrangThai.Items.Count > 0) cbo_TrangThai.SelectedIndex = 0;
+
+            txt_IDmon.Focus();
+        }
+
         // 6. Click dòng trên bảng đổ ngược lên các ô nhập liệu
         private void dgv_ThucDon_CellClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -342,7 +312,7 @@ namespace Login
                     cbo_Danhmuc.SelectedValue = row.Cells["MaLoai"].Value;
                 }
 
-                txt_IDmon.Enabled = false; // Khóa mã món khi đang chọn để sửa
+                txt_IDmon.Enabled = false;
             }
         }
 
@@ -353,14 +323,12 @@ namespace Login
 
             string tuKhoa = txt_Search.Text.Trim().Replace("'", "''");
 
-            // Nếu ô tìm kiếm trống thì hiển thị lại toàn bộ danh sách
             if (string.IsNullOrEmpty(tuKhoa))
             {
                 dt.DefaultView.RowFilter = "";
                 return;
             }
 
-            // Nếu người dùng gõ SỐ: chỉ tìm các món có Giá Bán đúng bằng hoặc chứa chuỗi số đó
             if (decimal.TryParse(tuKhoa, out decimal giaTimKiem))
             {
                 dt.DefaultView.RowFilter = $"[Giá Bán] = {giaTimKiem} OR Convert([Giá Bán], 'System.String') LIKE '%{tuKhoa}%'";
@@ -368,15 +336,10 @@ namespace Login
             }
             else
             {
-                // Nếu người dùng gõ CHỮ: tìm theo Tên Món, Mã Món hoặc Danh Mục
                 dt.DefaultView.RowFilter = $"[Tên Món] LIKE '%{tuKhoa}%' OR [Mã Món] LIKE '%{tuKhoa}%' OR [Danh Mục] LIKE '%{tuKhoa}%'";
                 dt.DefaultView.Sort = "[Mã Món] ASC";
             }
         }
-
-        
-
-        
 
         private void pnl_ThongTin_Paint(object sender, PaintEventArgs e) { }
         private void cbo_Danhmuc_SelectedIndexChanged(object sender, EventArgs e) { }
@@ -386,17 +349,13 @@ namespace Login
         {
             if (e.KeyCode == Keys.Enter)
             {
-                // Ngăn tiếng kêu "bíp" mặc định của Windows khi nhấn Enter trong TextBox
                 e.SuppressKeyPress = true;
-
-                // Di chuyển con trỏ tới control tiếp theo theo đúng thứ tự TabIndex đã xếp
                 this.SelectNextControl((Control)sender, true, true, true, true);
             }
         }
 
         private void txt_giaMon_TextChanged(object sender, EventArgs e)
         {
-
         }
     }
 }

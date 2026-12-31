@@ -123,11 +123,11 @@
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="txtMaBan.IconLeft" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAC3SURBVDhPlZE9CsJAEEZfKeIRvIM/F7Dxt7C00sbKgwgK
-        WgieQ4lHlE92JZnsZJMHC8nMvi9hBvKMgF3izO3FFEfgGS7bcweWVigj+WpqK+AFzIA1cDD9PylZfIBe
-        CHEDPFlsQ8jCC5B8s0WHWoDkS7mQYQPs40tXWWg7Yz1MgYftZtCM9NEfwzDVfvWOS0WO6FcKYGAbhjNw
-        ssVILqRRjnghreSIDekkRybAO2ynNrC2aDsKauQLiZ4fRqNncloAAAAASUVORK5CYII=
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
+        EQAACxEBf2RfkQAAALdJREFUOE+VkT0KwkAQRl8p4hG8gz8XsPG3sLTSxsqDCApaCJ5DiUeUT3Ylmexk
+        kwcLycy+L2EG8oyAXeLM7cUUR+AZLttzB5ZWKCP5amor4AXMgDVwMP0/KVl8gF4IcQM8WWxDyMILkHyz
+        RYdagORLuZBhA+zjS1dZaDtjPUyBh+1m0Iz00R/DMNV+9Y5LRY7oVwpgYBuGM3CyxUgupFGOeCGt5IgN
+        6SRHJsA7bKc2sLZoOwpq5AuJnh9Go2dyWgAAAABJRU5ErkJggg==
 </value>
   </data>
   <data name="txtTenBan.IconLeft" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">

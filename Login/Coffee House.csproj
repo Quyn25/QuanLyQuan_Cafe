@@ -33,6 +33,10 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" />
+    <Reference Include="CrystalDecisions.Windows.Forms, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
     <Reference Include="Guna.UI2, Version=2.0.5.1, Culture=neutral, PublicKeyToken=8b9d14aa5142e261, processorArchitecture=MSIL">
       <HintPath>..\packages\Guna.UI2.WinForms.2.0.5.1\lib\net472\Guna.UI2.dll</HintPath>
     </Reference>
@@ -43,6 +47,7 @@
     <Reference Include="System.Design" />
     <Reference Include="System.Management" />
     <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -54,6 +59,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="KNoi.cs" />
     <Compile Include="Hướng dẫn sử dụng.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -74,11 +80,13 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Quản lý nhân viên .cs">
-      <SubType>Form</SubType>
+    <Compile Include="QL_QuanCafeDataSet.cs">
+      <DependentUpon>QL_QuanCafeDataSet.xsd</DependentUpon>
     </Compile>
-    <Compile Include="Quản lý nhân viên .Designer.cs">
-      <DependentUpon>Quản lý nhân viên .cs</DependentUpon>
+    <Compile Include="QL_QuanCafeDataSet.Designer.cs">
+      <DependentUpon>QL_QuanCafeDataSet.xsd</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="Quản Lý thực đơn.cs">
       <SubType>Form</SubType>
@@ -116,9 +124,6 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="Quản lý nhân viên .resx">
-      <DependentUpon>Quản lý nhân viên .cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Quản Lý thực đơn.resx">
       <DependentUpon>Quản Lý thực đơn.cs</DependentUpon>
     </EmbeddedResource>
@@ -138,6 +143,17 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <None Include="QL_QuanCafeDataSet.xsc">
+      <DependentUpon>QL_QuanCafeDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="QL_QuanCafeDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>QL_QuanCafeDataSet.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="QL_QuanCafeDataSet.xss">
+      <DependentUpon>QL_QuanCafeDataSet.xsd</DependentUpon>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

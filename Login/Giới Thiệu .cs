@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace Login
 {
-    public partial class frm_NhanVien : Form
+    public partial class Form2 : Form
     {
-        public frm_NhanVien()
+        public Form2()
         {
             InitializeComponent();
         }
